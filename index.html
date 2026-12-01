@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180f2e">
+
+<title>Hari Spesial Piya!</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+    --bg: #180f2e;
+    --pink: #f6a6c9;
+    --gold: #f9d990;
+    --white: #fffaf5;
+    --muted: #c8b9d9;
+    --purple: #a77bff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 50% 0%, #59336e 0%, transparent 48%),
+        radial-gradient(ellipse at 0% 100%, #44224f 0%, transparent 45%),
+        var(--bg);
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   LATAR BELAKANG
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .2;
+}
+
+.orb-one {
+    background: #f16eaa;
+    top: -180px;
+    left: -100px;
+}
+
+.orb-two {
+    background: #a77bff;
+    bottom: -180px;
+    right: -100px;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    color: #ffe5a8;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* =========================
+   LAMPU PESTA
+========================= */
+
+.party-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 5%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.party-lights span {
+    width: 11px;
+    height: 15px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #ffe5a6;
+    box-shadow: 0 0 15px #ffe5a6;
+    animation: lightBlink 1.5s ease-in-out infinite alternate;
+}
+
+.party-lights span:nth-child(3n) {
+    background: #ff91bd;
+    box-shadow: 0 0 15px #ff91bd;
+    animation-delay: .5s;
+}
+
+.party-lights span:nth-child(3n + 1) {
+    background: #b9a0ff;
+    box-shadow: 0 0 15px #b9a0ff;
+    animation-delay: 1s;
+}
+
+@keyframes lightBlink {
+    from {
+        opacity: .4;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* =========================
+   DEKORASI MENGAMBANG
+========================= */
+
+.party-decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    color: #ff8fb8;
+    font-size: 30px;
+    opacity: .7;
+    animation: heartFloat 5s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255,143,184,.5);
+}
+
+.heart-1 {
+    left: 8%;
+    top: 25%;
+    font-size: 35px;
+}
+
+.heart-2 {
+    right: 9%;
+    top: 30%;
+    font-size: 25px;
+    animation-delay: 1s;
+    color: var(--gold);
+}
+
+.heart-3 {
+    left: 20%;
+    bottom: 18%;
+    font-size: 45px;
+    animation-delay: 2s;
+}
+
+.heart-4 {
+    right: 18%;
+    bottom: 15%;
+    font-size: 35px;
+    animation-delay: .5s;
+}
+
+.heart-5 {
+    right: 30%;
+    top: 12%;
+    font-size: 24px;
+    animation-delay: 1.5s;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg) scale(1);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(10deg) scale(1.2);
+    }
+}
+
+.party-star {
+    position: absolute;
+    color: #ffe6a6;
+    font-size: 30px;
+    animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.star-1 {
+    top: 20%;
+    left: 27%;
+}
+
+.star-2 {
+    top: 65%;
+    left: 5%;
+    animation-delay: .7s;
+}
+
+.star-3 {
+    top: 17%;
+    right: 7%;
+    animation-delay: 1s;
+}
+
+.star-4 {
+    bottom: 20%;
+    right: 28%;
+    animation-delay: 1.5s;
+}
+
+.star-5 {
+    bottom: 35%;
+    right: 5%;
+    animation-delay: .4s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.6) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(90deg);
+    }
+}
+
+/* =========================
+   TAMPILAN UTAMA
+========================= */
+
+.wrapper {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 32px, 1050px);
+    margin: auto;
+    padding: 35px 0 45px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.logo {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.nav-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.main-card {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 35px 45px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.105),
+        rgba(255,255,255,.035)
+    );
+    box-shadow: 0 30px 100px rgba(0,0,0,.3);
+    backdrop-filter: blur(20px);
+    text-align: center;
+    animation: entrance 1s ease both;
+    transition: .4s ease;
+}
+
+body.party-mode .main-card {
+    border-color: rgba(249,217,144,.55);
+    box-shadow:
+        0 25px 100px rgba(246,166,201,.2),
+        0 0 55px rgba(249,217,144,.12);
+}
+
+.main-card::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: rgba(255,182,210,.07);
+    top: -270px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border: 1px solid rgba(249,217,144,.35);
+    border-radius: 50px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: rgba(249,217,144,.07);
+    margin-bottom: 25px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+    content: "✦";
+}
+
+.heading {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 9vw, 82px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    background: linear-gradient(
+        110deg,
+        #fffaf5,
+        #f9d990,
+        #f6a6c9,
+        #fffaf5
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 48px);
+    font-style: italic;
+    color: var(--pink);
+    margin-top: 15px;
+    text-shadow: 0 5px 30px rgba(246,166,201,.2);
+}
+
+.description {
+    max-width: 490px;
+    margin: 20px auto 0;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* =========================
+   KUE ULANG TAHUN
+========================= */
+
+.cake-area {
+    width: 330px;
+    height: 280px;
+    position: relative;
+    margin: 30px auto 15px;
+    animation: cakeFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+.cake-shadow {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+    height: 24px;
+    background: rgba(0,0,0,.25);
+    filter: blur(12px);
+    border-radius: 50%;
+}
+
+.plate {
+    position: absolute;
+    bottom: 27px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 290px;
+    height: 25px;
+    border-radius: 50%;
+    background: linear-gradient(
+        to bottom,
+        #fff9f2,
+        #d6a9c9 65%,
+        #a77b9c
+    );
+    box-shadow: 0 8px 12px rgba(0,0,0,.2);
+}
+
+.tier-bottom {
+    position: absolute;
+    bottom: 46px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 235px;
+    height: 90px;
+    border-radius: 13px 13px 20px 20px;
+    background: linear-gradient(
+        90deg,
+        #bd527e,
+        #ed92b6 45%,
+        #f7b1cb 55%,
+        #c65b89
+    );
+    box-shadow:
+        inset 0 -9px 12px rgba(120,30,70,.18),
+        0 8px 12px rgba(0,0,0,.15);
+}
+
+.bottom-frosting {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: linear-gradient(#fff8ed, #ffe2e8);
+    border-radius: 50% 50% 12px 12px;
+}
+
+.bottom-frosting::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 8px;
+    width: 100%;
+    height: 17px;
+    background: radial-gradient(
+        circle at 12px 0,
+        #ffe8ec 0 12px,
+        transparent 13px
+    );
+    background-size: 35px 20px;
+}
+
+.bottom-decor {
+    position: absolute;
+    top: 44px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    color: #fff0c9;
+    font-size: 17px;
+}
+
+.bottom-ribbon {
+    position: absolute;
+    top: 69px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: rgba(255,235,215,.6);
+}
+
+.tier-top {
+    position: absolute;
+    bottom: 129px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 165px;
+    height: 75px;
+    border-radius: 12px 12px 16px 16px;
+    background: linear-gradient(
+        90deg,
+        #e2a3c9,
+        #ffe0ed 50%,
+        #d88eb7
+    );
+    box-shadow: inset 0 -8px 10px rgba(120,30,70,.12);
+}
+
+.top-frosting {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 21px;
+    background: linear-gradient(#fffaf2, #ffe5ef);
+    border-radius: 50% 50% 12px 12px;
+}
+
+.top-frosting::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 10px;
+    width: 100%;
+    height: 15px;
+    background: radial-gradient(
+        circle at 9px 0,
+        #ffe5ef 0 9px,
+        transparent 10px
+    );
+    background-size: 28px 18px;
+}
+
+.top-decor {
+    position: absolute;
+    top: 42px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+}
+
+.candle-group {
+    position: absolute;
+    bottom: 203px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 19px;
+}
+
+.candle {
+    position: relative;
+    width: 11px;
+    height: 43px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff8e9 0 5px,
+        #f49aba 5px 10px
+    );
+    box-shadow: 2px 3px 5px rgba(0,0,0,.15);
+    cursor: pointer;
+}
+
+.candle:nth-child(2) {
+    height: 51px;
+}
+
+.flame {
+    position: absolute;
+    left: 50%;
+    top: -23px;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 23px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff7bb 0%,
+        #ffcb48 45%,
+        #ff762b 100%
+    );
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 17px rgba(255,191,68,.85);
+    transform-origin: bottom center;
+    animation: flameMove .35s ease-in-out infinite alternate;
+}
+
+@keyframes flameMove {
+    from {
+        rotate: -7deg;
+        scale: .95 1;
+    }
+
+    to {
+        rotate: 7deg;
+        scale: 1.05 1.1;
+    }
+}
+
+.flame.off {
+    display: none;
+}
+
+.cake-hint {
+    font-size: 12px;
+    color: #d9c9e5;
+}
+
+/* =========================
+   TOMBOL
+========================= */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 23px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+.btn-primary {
+    color: #44233e;
+    background: linear-gradient(120deg, #f9d990, #f6a6c9);
+    box-shadow: 0 8px 25px rgba(246,166,201,.2);
+}
+
+.btn-secondary {
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.08);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,.15);
+}
+
+/* =========================
+   PESAN ULANG TAHUN
+========================= */
+
+.message-card {
+    max-width: 530px;
+    max-height: 0;
+    overflow: hidden;
+    margin: 0 auto;
+    opacity: 0;
+    transition: max-height .8s ease, opacity .7s ease, margin .7s ease;
+}
+
+.message-card.open {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 35px;
+}
+
+.message-inner {
+    padding: 27px;
+    border: 1px solid rgba(249,217,144,.3);
+    border-radius: 20px;
+    background: rgba(249,217,144,.06);
+}
+
+.message-inner h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.message-inner p {
+    font-size: 13px;
+    line-height: 2;
+    color: #e9dced;
+}
+
+.signature {
+    display: block;
+    color: var(--pink);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    margin-top: 17px;
+}
+
+/* =========================
+   KARTU FITUR
+========================= */
+
+.feature-section {
+    margin: 28px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+}
+
+.feature-card {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.035)
+    );
+    box-shadow: 0 18px 45px rgba(0,0,0,.15);
+    backdrop-filter: blur(12px);
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(249,217,144,.38);
+}
+
+.feature-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.feature-card h2 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.feature-action {
+    margin-top: 16px;
+}
+
+/* =========================
+   KOTAK HADIAH
+========================= */
+
+.gift-box {
+    width: 100px;
+    height: 85px;
+    margin: 22px auto 8px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .35s ease;
+}
+
+.gift-box:hover {
+    transform: translateY(-5px) rotate(-4deg);
+}
+
+.gift-base {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 90px;
+    height: 58px;
+    border-radius: 7px;
+    background: linear-gradient(120deg, #e96d9e, #ffafd0);
+    box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+.gift-base::before {
+    content: "";
+    position: absolute;
+    left: 36px;
+    width: 18px;
+    height: 100%;
+    background: var(--gold);
+}
+
+.gift-top {
+    position: absolute;
+    top: 17px;
+    left: 0;
+    width: 100px;
+    height: 19px;
+    border-radius: 5px;
+    background: #ffb9d5;
+    z-index: 2;
+    transition: transform .55s ease;
+}
+
+.gift-top::before,
+.gift-top::after {
+    content: "";
+    position: absolute;
+    top: -17px;
+    width: 25px;
+    height: 22px;
+    border: 6px solid var(--gold);
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-top::before {
+    left: 23px;
+    transform: rotate(25deg);
+}
+
+.gift-top::after {
+    right: 23px;
+    transform: scaleX(-1) rotate(25deg);
+}
+
+.gift-box.opened .gift-top {
+    transform: translateY(-35px) rotate(-12deg);
+}
+
+.gift-reveal {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .6s ease, opacity .5s ease, margin .5s ease;
+    color: #f6e7f1;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.gift-reveal.show {
+    max-height: 180px;
+    opacity: 1;
+    margin-top: 15px;
+}
+
+/* =========================
+   MINI GAME TANGKAP BINTANG
+========================= */
+
+.game-area {
+    position: relative;
+    height: 190px;
+    margin-top: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 15px;
+    background: rgba(0,0,0,.15);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.game-star {
+    position: absolute;
+    font-size: 25px;
+    cursor: pointer;
+    user-select: none;
+    animation: starPop .25s ease;
+    filter: drop-shadow(0 0 8px rgba(249,217,144,.6));
+}
+
+@keyframes starPop {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.game-result {
+    min-height: 35px;
+    margin-top: 10px;
+    color: var(--pink);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================
+   PESAN RANDOM
+========================= */
+
+.random-message {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 14px;
+    background: rgba(249,217,144,.07);
+    color: #f6e7f1;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =========================
+   KONTROL PESTA
+========================= */
+
+.party-control {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #a99ab8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   BALON DAN KONFETI
+========================= */
+
+.rising-balloon {
+    position: fixed;
+    bottom: -100px;
+    z-index: 4;
+    pointer-events: none;
+    font-size: 38px;
+    animation: balloonRise 11s linear forwards;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,.18));
+}
+
+@keyframes balloonRise {
+    0% {
+        transform: translateY(0) rotate(-9deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .95;
+    }
+
+    50% {
+        transform: translateY(-55vh) rotate(8deg);
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   LAYAR PEMBUKA
+========================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 35%, #654079 0%, transparent 48%),
+        linear-gradient(145deg, #180f2e, #2d1b43);
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    max-width: 520px;
+    text-align: center;
+    animation: entrance 1s ease both;
+}
+
+.intro-kicker {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.intro-content h1 {
+    margin: 18px 0 12px;
+    color: var(--white);
+    font: 700 clamp(38px, 8vw, 66px)/1.1 'Playfair Display', serif;
+}
+
+.intro-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.intro-sparkle {
+    display: block;
+    color: var(--pink);
+    font-size: 38px;
+    margin-bottom: 20px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* =========================
+   MODE HP
+========================= */
+
+@media(max-width: 700px) {
+    .feature-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .wrapper {
+        width: min(100% - 22px, 1050px);
+        padding-top: 22px;
+    }
+
+    .navbar {
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .nav-label {
+        font-size: 9px;
+    }
+
+    .main-card {
+        padding: 45px 16px 35px;
+        border-radius: 23px;
+    }
+
+    .heading {
+        letter-spacing: -1px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .cake-area {
+        transform: scale(.88);
+        transform-origin: center center;
+        margin: 15px auto;
+        height: 260px;
+    }
+
+    .button-group {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 13px 17px;
+        font-size: 10px;
+    }
+
+    .message-inner {
+        padding: 20px 15px;
+    }
+
+    .party-lights span {
+        width: 8px;
+        height: 11px;
+    }
+
+    .floating-heart {
+        font-size: 20px;
+    }
+
+    .party-star {
+        font-size: 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .cake-area {
+        animation: none;
+    }
+}
+
+/* =========================
+   KARTU GOSOK
+========================= */
+
+.scratch-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 155px;
+    margin: 20px auto 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f9d990, #f6a6c9);
+    touch-action: none;
+}
+
+.scratch-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+    color: #482746;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.scratch-message span {
+    font-size: 28px;
+}
+
+#scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.scratch-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* =========================
+   RODA KEBERUNTUNGAN
+========================= */
+
+.wheel-wrapper {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    margin: 25px auto;
+}
+
+.wheel-pointer {
+    position: absolute;
+    z-index: 5;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 13px solid transparent;
+    border-right: 13px solid transparent;
+    border-top: 25px solid var(--gold);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.3));
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 7px solid #fff0d5;
+    background: conic-gradient(
+        #f6a6c9 0deg 45deg,
+        #a77bff 45deg 90deg,
+        #f9d990 90deg 135deg,
+        #e98db7 135deg 180deg,
+        #a77bff 180deg 225deg,
+        #f9d990 225deg 270deg,
+        #f6a6c9 270deg 315deg,
+        #b99aff 315deg 360deg
+    );
+    box-shadow:
+        0 0 0 4px rgba(255,255,255,.12),
+        0 12px 30px rgba(0,0,0,.25);
+    position: relative;
+    overflow: hidden;
+    transition: transform 5s cubic-bezier(.12,.75,.15,1);
+}
+
+.wheel-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 75px;
+    height: 24px;
+    margin-left: -37.5px;
+    margin-top: -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #38233d;
+    font-size: 10px;
+    font-weight: 800;
+    transform-origin: center;
+}
+
+.wheel-center {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: 42px;
+    height: 42px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 4px solid #fff0d5;
+    background: #57345f;
+    box-shadow: 0 3px 10px rgba(0,0,0,.25);
+}
+
+.wheel-result {
+    min-height: 45px;
+    margin-top: 15px;
+    text-align: center;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+@media(max-width: 400px) {
+    .wheel-wrapper {
+        width: 205px;
+        height: 205px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LAYAR PEMBUKA -->
+<div class="intro-screen" id="introScreen">
+    <div class="intro-content">
+        <span class="intro-sparkle">✦</span>
+
+        <div class="intro-kicker">ADA YANG MAU DIRAYAIN NIH!</div>
+
+        <h1>Hari Ini<br>Spesial Buat Kamu!</h1>
+
+        <p>
+            Ada sedikit kejutan buat ngerayain hari spesialmu.
+            <br>
+            Tekan tombol di bawah buat mulai keseruannya!
+        </p>
+
+        <button class="btn btn-primary" onclick="enterParty()">
+            ✧ Gas Mulai!
+        </button>
+    </div>
+</div>
+
+<!-- DEKORASI PESTA -->
+<div class="party-decorations">
+
+    <div class="floating-heart heart-1">♥</div>
+    <div class="floating-heart heart-2">♥</div>
+    <div class="floating-heart heart-3">♡</div>
+    <div class="floating-heart heart-4">♥</div>
+    <div class="floating-heart heart-5">♡</div>
+
+    <div class="party-star star-1">✦</div>
+    <div class="party-star star-2">✧</div>
+    <div class="party-star star-3">✦</div>
+    <div class="party-star star-4">✧</div>
+    <div class="party-star star-5">✦</div>
+
+</div>
+
+<!-- LAMPU PESTA -->
+<div class="party-lights">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+<!-- LATAR -->
+<div class="background">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="stars" id="stars"></div>
+</div>
+
+<main class="wrapper">
+
+    <!-- NAVIGASI -->
+    <nav class="navbar">
+        <div class="logo">HARI SPESIAL.</div>
+        <div class="nav-label">SAATNYA BERSENANG-SENANG ✦</div>
+    </nav>
+
+    <!-- BAGIAN UTAMA -->
+    <section class="main-card">
+
+        <div class="eyebrow">
+            HARI INI HARUS SERU!
+        </div>
+
+        <h1 class="heading">
+            Selamat Ulang Tahun!
+        </h1>
+
+        <div class="name">
+            Piya!
+        </div>
+
+        <p class="description">
+            Hari baru, umur baru, cerita baru.
+            Semoga hari ini penuh hal seru dan momen
+            menyenangkan yang bikin kamu senyum terus!
+        </p>
+
+        <!-- KUE -->
+        <div class="cake-area">
+
+            <div class="cake-shadow"></div>
+            <div class="plate"></div>
+
+            <div class="tier-bottom">
+                <div class="bottom-frosting"></div>
+
+                <div class="bottom-decor">
+                    <span>✦</span>
+                    <span>•</span>
+                    <span>✦</span>
+                    <span>•</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="bottom-ribbon"></div>
+            </div>
+
+            <div class="tier-top">
+                <div class="top-frosting"></div>
+                <div class="top-decor">🍓　🍓　🍓</div>
+            </div>
+
+            <div class="candle-group">
+
+                <div class="candle" onclick="toggleCandle(this)">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle" onclick="toggleCandle(this)">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle" onclick="toggleCandle(this)">
+                    <div class="flame"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="cake-hint">
+            Klik lilinnya atau tiup semuanya sekaligus!
+        </p>
+
+        <!-- TOMBOL UTAMA -->
+        <div class="button-group">
+
+            <button class="btn btn-primary"
+                    id="blowButton"
+                    onclick="blowCandles()">
+                ✨ Tiup Lilinnya!
+            </button>
+
+            <button class="btn btn-secondary"
+                    onclick="openMessage()">
+                💌 Buka Pesannya
+            </button>
+
+            <button class="btn btn-secondary"
+                    id="musicButton"
+                    onclick="toggleMusic()">
+                ♫ Putar Lagu Ulang Tahun
+            </button>
+
+        </div>
+
+        <!-- PESAN -->
+        <div class="message-card" id="messageCard">
+            <div class="message-inner">
+
+                <h2>Pesan Kecil Buat Kamu ♡</h2>
+
+                <p>
+                    Selamat ulang tahun ya piya.
+                    Semoga sehat terus, makin bahagia, dan semua urusan
+                    dipermudah.
+
+                    <br><br>
+
+                    Semoga makin banyak pengalaman seru, ketemu orang-orang
+                    baik, dan punya banyak alasan buat ketawa setiap hari.
+
+                    <br><br>
+
+                    Pokoknya jangan lupa nikmatin hari ini.
+                    Hari ini jatah kamu buat senang-senang!
+                </p>
+
+                <span class="signature">
+                    Dari Delvino.
+                </span>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FITUR TAMBAHAN -->
+    <section class="feature-section">
+<!-- KARTU GOSOK -->
+<article class="feature-card">
+
+    <div class="feature-icon">🎫</div>
+
+    <h2>Gosok Kartu Ini!</h2>
+
+    <p>
+        Ada pesan rahasia yang disembunyiin di balik kartu ini.
+        Coba gosok bagian atasnya sampai kelihatan!
+    </p>
+
+    <div class="scratch-container">
+        <div class="scratch-message">
+            <span>✨</span>
+            KAMU BINTANG HARI INI!
+            <br>
+            Terus bersinarya, piya!
+
+            - Delvino
+        </div>
+
+        <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <div class="scratch-hint" id="scratchHint">
+        Gosok pakai mouse atau jari kamu!
+    </div>
+
+    <div class="feature-action">
+        <button class="btn btn-secondary" onclick="resetScratch()">
+            ↻ Ulangi Kartu
+        </button>
+    </div>
+
+</article>
+
+        <!-- HADIAH -->
+        <article class="feature-card">
+
+            <div class="feature-icon">🎁</div>
+
+            <h2>Hadiah Kecil</h2>
+
+            <p>
+                Ada sesuatu yang disiapin khusus buat hari ini.
+                Coba buka kotaknya, siapa tahu ada kejutan!
+            </p>
+
+            <div class="gift-box"
+                 id="giftBox"
+                 onclick="openGift()">
+
+                <div class="gift-top"></div>
+                <div class="gift-base"></div>
+
+            </div>
+
+            <div class="gift-reveal" id="giftReveal">
+                Selamat ulang tahun! Semoga hari ini penuh tawa,
+                kejutan menyenangkan, dan momen seru yang bakal
+                kamu inget terus.
+            </div>
+
+        </article>
+
+        <!-- MINI GAME -->
+        <article class="feature-card">
+
+            <div class="feature-icon">⭐</div>
+
+            <h2>Tangkap Bintangnya!</h2>
+
+            <p>
+                Coba tangkap bintang sebanyak-banyaknya dalam
+                waktu 15 detik. Jangan sampai kelewatan!
+            </p>
+
+            <div class="game-info">
+                <span>Skor: <span id="gameScore">0</span></span>
+                <span>Waktu: <span id="gameTime">15</span> detik</span>
+            </div>
+
+            <div class="game-area" id="gameArea"></div>
+
+            <div class="feature-action">
+                <button class="btn btn-primary"
+                        id="gameButton"
+                        onclick="startGame()">
+                    Mulai Main!
+                </button>
+            </div>
+
+            <div class="game-result" id="gameResult">
+                Siap-siap, tangkap bintangnya!
+            </div>
+
+        </article>
+<!-- RODA KEBERUNTUNGAN -->
+<article class="feature-card">
+
+    <div class="feature-icon">🎡</div>
+
+    <h2>Roda Keberuntungan</h2>
+
+    <p>
+        Coba putar rodanya dan lihat kejutan apa
+        yang bakal kamu dapetin hari ini!
+    </p>
+
+    <div class="wheel-wrapper">
+
+        <div class="wheel-pointer"></div>
+
+        <div class="wheel" id="luckyWheel">
+            <div class="wheel-label" style="transform: rotate(22.5deg) translateY(-72px)">Bahagia</div>
+            <div class="wheel-label" style="transform: rotate(67.5deg) translateY(-72px)">Hoki</div>
+            <div class="wheel-label" style="transform: rotate(112.5deg) translateY(-72px)">Sukses</div>
+            <div class="wheel-label" style="transform: rotate(157.5deg) translateY(-72px)">Sehat</div>
+            <div class="wheel-label" style="transform: rotate(202.5deg) translateY(-72px)">Ceria</div>
+            <div class="wheel-label" style="transform: rotate(247.5deg) translateY(-72px)">Berkah</div>
+            <div class="wheel-label" style="transform: rotate(292.5deg) translateY(-72px)">Damai</div>
+            <div class="wheel-label" style="transform: rotate(337.5deg) translateY(-72px)">Keren</div>
+        </div>
+
+        <div class="wheel-center"></div>
+
+    </div>
+
+    <div class="wheel-result" id="wheelResult">
+        Belum ada hasil. Coba putar rodanya!
+    </div>
+
+    <div class="feature-action">
+        <button class="btn btn-primary"
+                id="spinButton"
+                onclick="spinWheel()">
+            ✨ Putar Rodanya!
+        </button>
+    </div>
+
+</article>
+        <!-- PESAN RANDOM -->
+        <article class="feature-card">
+
+            <div class="feature-icon">💬</div>
+
+            <h2>Pesan Random Buat Kamu</h2>
+
+            <p>
+                Lagi gabut? Pencet tombolnya buat dapetin
+                pesan random yang mungkin relate sama kamu.
+            </p>
+
+            <div class="random-message" id="randomMessage">
+                Pencet tombol di bawah buat buka pesan random!
+            </div>
+
+            <div class="feature-action">
+                <button class="btn btn-primary" onclick="randomMessage()">
+                    Kasih Pesan!
+                </button>
+            </div>
+
+        </article>
+
+        <!-- MODE PESTA -->
+        <article class="feature-card">
+
+            <div class="feature-icon">🎉</div>
+
+            <h2>Mode Pesta</h2>
+
+            <p>
+                Biar suasananya makin rame, aktifin mode pesta
+                dan biarin halaman ini penuh kejutan!
+            </p>
+
+            <div class="feature-action">
+                <button class="btn btn-primary"
+                        onclick="togglePartyMode()"
+                        id="partyModeButton">
+                    ✦ Nyalain Mode Pesta
+                </button>
+            </div>
+
+            <div class="feature-action">
+                <button class="btn btn-secondary"
+                        onclick="createConfetti(100)">
+                    ✧ Tambahin Konfeti!
+                </button>
+            </div>
+
+            <div class="feature-action">
+                <button class="btn btn-secondary"
+                        onclick="fireworks()">
+                    🎆 Nyalain Kembang Api!
+                </button>
+            </div>
+
+        </article>
+
+    </section>
+
+    <footer class="footer">
+        DIBUAT KHUSUS BUAT NGERAYAIN HARI SPESIAL · 2026
+    </footer>
+
+</main>
+
+<script>
+
+/* =========================
+   BIKIN BINTANG DI LATAR
+========================= */
+
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = Math.random() > .5 ? "✦" : "·";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 12 + 7) + "px";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    starContainer.appendChild(star);
+}
+
+/* =========================
+   EFEK KONFETI
+========================= */
+
+function createConfetti(amount = 120) {
+
+    const colors = [
+        "#f9d990",
+        "#f6a6c9",
+        "#ffffff",
+        "#d9b8ff",
+        "#ff8d9f",
+        "#a8e6cf"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.width = (Math.random() * 7 + 5) + "px";
+        piece.style.height = (Math.random() * 10 + 6) + "px";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.borderRadius =
+            Math.random() > .5 ? "50%" : "2px";
+
+        piece.style.animationDuration =
+            (Math.random() * 3 + 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * .8 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 7500);
+    }
+}
+
+/* =========================
+   TIUP LILIN
+========================= */
+
+let candlesBlown = false;
+
+function blowCandles() {
+
+    const flames = document.querySelectorAll(".flame");
+    const button = document.getElementById("blowButton");
+
+    if (candlesBlown) {
+
+        flames.forEach(flame => {
+            flame.classList.remove("off");
+        });
+
+        candlesBlown = false;
+
+        button.textContent = "✨ Tiup Lilinnya!";
+
+        return;
+    }
+
+    flames.forEach(flame => {
+        flame.classList.add("off");
+    });
+
+    candlesBlown = true;
+
+    button.textContent = "↻ Nyalain Lilin Lagi";
+
+    createConfetti(120);
+    fireworks();
+}
+
+/* =========================
+   KLIK LILIN SATU-SATU
+========================= */
+
+function toggleCandle(candle) {
+
+    const flame = candle.querySelector(".flame");
+
+    flame.classList.toggle("off");
+
+    const allFlames = document.querySelectorAll(".flame");
+    const offFlames = document.querySelectorAll(".flame.off");
+
+    candlesBlown = allFlames.length === offFlames.length;
+
+    const button = document.getElementById("blowButton");
+
+    button.textContent = candlesBlown
+        ? "↻ Nyalain Lilin Lagi"
+        : "✨ Tiup Lilinnya!";
+
+    if (candlesBlown) {
+        createConfetti(90);
+    }
+}
+
+/* =========================
+   BUKA PESAN
+========================= */
+
+function openMessage() {
+
+    const card = document.getElementById("messageCard");
+
+    card.classList.toggle("open");
+
+    if (card.classList.contains("open")) {
+        createConfetti(45);
+    }
+}
+
+/* =========================
+   BIKIN BALON TERBANG
+========================= */
+
+function createBalloon() {
+
+    const balloon = document.createElement("div");
+
+    balloon.className = "rising-balloon";
+
+    const options = ["🎈", "🎈", "🎈", "🎀"];
+
+    balloon.textContent =
+        options[Math.floor(Math.random() * options.length)];
+
+    balloon.style.left = Math.random() * 100 + "vw";
+
+    balloon.style.animationDuration =
+        (Math.random() * 5 + 9) + "s";
+
+    document.body.appendChild(balloon);
+
+    setTimeout(() => balloon.remove(), 15000);
+}
+
+/* =========================
+   MUSIK ULANG TAHUN
+   PAKAI WEB AUDIO API
+========================= */
+
+let audioContext = null;
+let musicSources = [];
+let isPlaying = false;
+let playbackId = 0;
+
+const notes = {
+    "C4": 261.63,
+    "D4": 293.66,
+    "E4": 329.63,
+    "F4": 349.23,
+    "G4": 392.00,
+    "A4": 440.00,
+    "Bb4": 466.16,
+    "C5": 523.25
+};
+
+const melody = [
+
+    ["C4", 0.75], ["C4", 0.25],
+    ["D4", 1], ["C4", 1],
+    ["F4", 1], ["E4", 2],
+
+    ["C4", 0.75], ["C4", 0.25],
+    ["D4", 1], ["C4", 1],
+    ["G4", 1], ["F4", 2],
+
+    ["C4", 0.75], ["C4", 0.25],
+    ["C5", 1], ["A4", 1],
+    ["F4", 1], ["E4", 1],
+    ["D4", 2],
+
+    ["Bb4", 0.75], ["Bb4", 0.25],
+    ["A4", 1], ["F4", 1],
+    ["G4", 1], ["F4", 2]
+
+];
+
+async function toggleMusic() {
+
+    if (isPlaying) {
+        stopMusic();
+        return;
+    }
+
+    await playMusic();
+}
+
+async function playMusic() {
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+        alert("Browser kamu belum mendukung fitur musik ini.");
+        return;
+    }
+
+    audioContext = new AudioContextClass();
+
+    await audioContext.resume();
+
+    isPlaying = true;
+
+    const currentId = ++playbackId;
+
+    const button = document.getElementById("musicButton");
+
+    button.textContent = "Ⅱ Berhentiin Lagunya";
+
+    const tempo = 105;
+    const beat = 60 / tempo;
+
+    let startTime = audioContext.currentTime + 0.15;
+
+    melody.forEach((item, index) => {
+
+        const [note, duration] = item;
+
+        const frequency = notes[note];
+
+        const start = startTime;
+        const length = duration * beat;
+
+        // Nada utama
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+
+        oscillator.type = "triangle";
+        oscillator.frequency.value = frequency;
+
+        volume.gain.setValueAtTime(0, start);
+        volume.gain.linearRampToValueAtTime(0.16, start + 0.035);
+
+        volume.gain.setValueAtTime(
+            0.16,
+            start + length * 0.75
+        );
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,
+            start + length - 0.025
+        );
+
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+
+        oscillator.start(start);
+        oscillator.stop(start + length);
+
+        musicSources.push(oscillator);
+
+        // Nada pendamping
+        const harmony = audioContext.createOscillator();
+        const harmonyVolume = audioContext.createGain();
+
+        harmony.type = "sine";
+        harmony.frequency.value = frequency / 2;
+
+        harmonyVolume.gain.setValueAtTime(0, start);
+
+        harmonyVolume.gain.linearRampToValueAtTime(
+            0.035,
+            start + 0.05
+        );
+
+        harmonyVolume.gain.exponentialRampToValueAtTime(
+            0.001,
+            start + length - 0.03
+        );
+
+        harmony.connect(harmonyVolume);
+        harmonyVolume.connect(audioContext.destination);
+
+        harmony.start(start);
+        harmony.stop(start + length);
+
+        musicSources.push(harmony);
+
+        startTime += length + 0.04;
+
+        // Lagu selesai otomatis
+        if (index === melody.length - 1) {
+
+            oscillator.onended = () => {
+
+                if (currentId !== playbackId) return;
+
+                isPlaying = false;
+                musicSources = [];
+
+                button.textContent = "♫ Putar Lagu Ulang Tahun";
+
+                audioContext.close();
+                audioContext = null;
+            };
+        }
+    });
+}
+
+function stopMusic() {
+
+    playbackId++;
+
+    musicSources.forEach(source => {
+        try {
+            source.stop();
+        } catch (error) {
+            // Nada mungkin sudah selesai diputar.
+        }
+    });
+
+    musicSources = [];
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+
+    isPlaying = false;
+
+    document.getElementById("musicButton").textContent =
+        "♫ Putar Lagu Ulang Tahun";
+}
+
+/* =========================
+   MULAI PESTA
+========================= */
+
+function enterParty() {
+
+    const intro = document.getElementById("introScreen");
+
+    intro.classList.add("hide");
+
+    document.body.classList.add("party-started");
+
+    createConfetti(110);
+
+    for (let i = 0; i < 5; i++) {
+        setTimeout(createBalloon, i * 350);
+    }
+}
+
+/* =========================
+   BUKA HADIAH
+========================= */
+
+function openGift() {
+
+    const box = document.getElementById("giftBox");
+    const reveal = document.getElementById("giftReveal");
+
+    box.classList.toggle("opened");
+    reveal.classList.toggle("show");
+
+    if (reveal.classList.contains("show")) {
+        createConfetti(45);
+    }
+}
+
+/* =========================
+   MODE PESTA
+========================= */
+
+function togglePartyMode() {
+
+    const enabled = document.body.classList.toggle("party-mode");
+
+    const button = document.getElementById("partyModeButton");
+
+    button.textContent = enabled
+        ? "✦ Matikan Mode Pesta"
+        : "✦ Nyalain Mode Pesta";
+
+    if (enabled) {
+
+        createConfetti(100);
+
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createBalloon, i * 500);
+        }
+
+        fireworks();
+    }
+}
+
+/* =========================
+   PESAN RANDOM
+========================= */
+
+const friendMessages = [
+
+    "Jangan lupa istirahat. Kamu bukan robot yang harus produktif 24 jam.",
+    "Semoga hari ini ada banyak alasan buat ketawa!",
+    "Tetap jadi diri sendiri, nggak perlu sibuk jadi orang lain.",
+    "Kalau hari ini belum sesuai rencana, besok masih ada kesempatan.",
+    "Jangan kebanyakan overthinking, nanti capek sendiri.",
+    "Semoga hal-hal baik datang tanpa perlu kamu kejar terlalu jauh.",
+    "Ingat, kamu juga pantas dapet hari yang menyenangkan.",
+    "Tetap semangat, tapi jangan lupa bahagia juga.",
+    "Semoga makin banyak kejutan baik di umur yang baru ini.",
+    "Hari ini waktunya senang-senang. Urusan lain bisa belakangan!"
+];
+
+function randomMessage() {
+
+    const output = document.getElementById("randomMessage");
+
+    const randomIndex = Math.floor(
+        Math.random() * friendMessages.length
+    );
+
+    output.textContent = friendMessages[randomIndex];
+
+    createConfetti(12);
+}
+
+/* =========================
+   MINI GAME TANGKAP BINTANG
+========================= */
+
+let gameScore = 0;
+let gameTime = 15;
+let gameInterval = null;
+let starInterval = null;
+let gameRunning = false;
+
+function startGame() {
+
+    if (gameRunning) return;
+
+    const area = document.getElementById("gameArea");
+    const scoreText = document.getElementById("gameScore");
+    const timeText = document.getElementById("gameTime");
+    const result = document.getElementById("gameResult");
+    const button = document.getElementById("gameButton");
+
+    gameScore = 0;
+    gameTime = 15;
+    gameRunning = true;
+
+    area.innerHTML = "";
+
+    scoreText.textContent = gameScore;
+    timeText.textContent = gameTime;
+    result.textContent = "Ayo tangkap bintangnya!";
+    button.textContent = "Lagi Main...";
+
+    spawnGameStar();
+
+    starInterval = setInterval(() => {
+        if (gameRunning) {
+            spawnGameStar();
+        }
+    }, 650);
+
+    gameInterval = setInterval(() => {
+
+        gameTime--;
+
+        timeText.textContent = gameTime;
+
+        if (gameTime <= 0) {
+            endGame();
+        }
+
+    }, 1000);
+}
+
+function spawnGameStar() {
+
+    if (!gameRunning) return;
+
+    const area = document.getElementById("gameArea");
+
+    const star = document.createElement("span");
+
+    star.className = "game-star";
+    star.textContent = Math.random() > .5 ? "⭐" : "✨";
+
+    star.style.left =
+        Math.random() * (area.clientWidth - 35) + "px";
+
+    star.style.top =
+        Math.random() * (area.clientHeight - 35) + "px";
+
+    star.addEventListener("click", () => {
+
+        if (!gameRunning) return;
+
+        gameScore++;
+
+        document.getElementById("gameScore").textContent = gameScore;
+
+        star.remove();
+
+        createConfetti(3);
+    });
+
+    area.appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 1200);
+}
+
+function endGame() {
+
+    gameRunning = false;
+
+    clearInterval(gameInterval);
+    clearInterval(starInterval);
+
+    const button = document.getElementById("gameButton");
+    const result = document.getElementById("gameResult");
+    const area = document.getElementById("gameArea");
+
+    area.innerHTML = "";
+
+    button.textContent = "Main Lagi!";
+
+    if (gameScore >= 20) {
+
+        result.textContent =
+            "Gila, jago banget! Kamu berhasil nangkep " +
+            gameScore + " bintang!";
+
+        createConfetti(70);
+
+    } else if (gameScore >= 10) {
+
+        result.textContent =
+            "Lumayan jago! Kamu berhasil nangkep " +
+            gameScore + " bintang.";
+
+    } else {
+
+        result.textContent =
+            "Dapet " + gameScore +
+            " bintang. Coba lagi, siapa tahu lebih banyak!";
+    }
+}
+
+/* =========================
+   EFEK KEMBANG API
+========================= */
+
+function fireworks() {
+
+    const colors = [
+        "#f9d990",
+        "#f6a6c9",
+        "#d9b8ff",
+        "#ffffff",
+        "#ff8d9f"
+    ];
+
+    for (let burst = 0; burst < 4; burst++) {
+
+        setTimeout(() => {
+
+            const centerX = Math.random() * window.innerWidth;
+            const centerY = Math.random() * (window.innerHeight * .6);
+
+            for (let i = 0; i < 24; i++) {
+
+                const spark = document.createElement("div");
+
+                spark.style.position = "fixed";
+                spark.style.left = centerX + "px";
+                spark.style.top = centerY + "px";
+                spark.style.width = "6px";
+                spark.style.height = "6px";
+                spark.style.borderRadius = "50%";
+                spark.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                spark.style.pointerEvents = "none";
+                spark.style.zIndex = "20";
+                spark.style.boxShadow = "0 0 8px currentColor";
+
+                document.body.appendChild(spark);
+
+                const angle = (Math.PI * 2 * i) / 24;
+                const distance = 50 + Math.random() * 65;
+
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                spark.animate(
+                    [
+                        {
+                            transform: "translate(0, 0) scale(1)",
+                            opacity: 1
+                        },
+                        {
+                            transform:
+                                `translate(${moveX}px, ${moveY}px) scale(0)`,
+                            opacity: 0
+                        }
+                    ],
+                    {
+                        duration: 900 + Math.random() * 400,
+                        easing: "ease-out"
+                    }
+                );
+
+                setTimeout(() => spark.remove(), 1400);
+            }
+
+        }, burst * 250);
+    }
+}
+
+/* =========================
+   PERAYAAN AWAL
+========================= */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+        createConfetti(70);
+    }, 700);
+
+});
+
+/* =========================
+   KONFETI OTOMATIS
+========================= */
+
+setInterval(() => {
+
+    if (document.hidden) return;
+
+    createConfetti(6);
+
+}, 7000);
+
+/* =========================
+   BALON OTOMATIS
+========================= */
+
+setInterval(() => {
+
+    if (document.hidden) return;
+
+    createBalloon();
+
+}, 4500);
+
+/* =========================
+   FITUR KARTU GOSOK
+========================= */
+
+const scratchCanvas = document.getElementById("scratchCanvas");
+const scratchContext = scratchCanvas.getContext("2d");
+
+let isScratching = false;
+let scratchFinished = false;
+
+function setupScratch() {
+
+    const rect = scratchCanvas.getBoundingClientRect();
+
+    const pixelRatio = window.devicePixelRatio || 1;
+
+    scratchCanvas.width = rect.width * pixelRatio;
+    scratchCanvas.height = rect.height * pixelRatio;
+
+    scratchContext.setTransform(
+        pixelRatio, 0, 0, pixelRatio, 0, 0
+    );
+
+    const gradient = scratchContext.createLinearGradient(
+        0, 0, rect.width, rect.height
+    );
+
+    gradient.addColorStop(0, "#d8c6e8");
+    gradient.addColorStop(.5, "#a98bc4");
+    gradient.addColorStop(1, "#725486");
+
+    scratchContext.globalCompositeOperation = "source-over";
+    scratchContext.fillStyle = gradient;
+    scratchContext.fillRect(0, 0, rect.width, rect.height);
+
+    scratchContext.fillStyle = "#ffffff";
+    scratchContext.font = "bold 14px Arial";
+    scratchContext.textAlign = "center";
+    scratchContext.fillText(
+        "GOSOK DI SINI ✨",
+        rect.width / 2,
+        rect.height / 2
+    );
+
+    scratchContext.globalCompositeOperation = "destination-out";
+
+    scratchFinished = false;
+
+    document.getElementById("scratchHint").textContent =
+        "Gosok pakai mouse atau jari kamu!";
+}
+
+function getScratchPosition(event) {
+
+    const rect = scratchCanvas.getBoundingClientRect();
+
+    return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+    };
+}
+
+function scratchStart(event) {
+
+    if (scratchFinished) return;
+
+    isScratching = true;
+
+    scratchCanvas.setPointerCapture(event.pointerId);
+
+    scratchMove(event);
+}
+
+function scratchMove(event) {
+
+    if (!isScratching || scratchFinished) return;
+
+    const position = getScratchPosition(event);
+
+    scratchContext.beginPath();
+
+    scratchContext.arc(
+        position.x,
+        position.y,
+        19,
+        0,
+        Math.PI * 2
+    );
+
+    scratchContext.fill();
+
+    checkScratchProgress();
+}
+
+function scratchEnd() {
+    isScratching = false;
+}
+
+function checkScratchProgress() {
+
+    const rect = scratchCanvas.getBoundingClientRect();
+
+    const pixels = scratchContext.getImageData(
+        0,
+        0,
+        scratchCanvas.width,
+        scratchCanvas.height
+    ).data;
+
+    let transparentPixels = 0;
+
+    // Cek sebagian piksel supaya prosesnya lebih ringan.
+    const step = 40;
+
+    for (let i = 3; i < pixels.length; i += step) {
+
+        if (pixels[i] < 100) {
+            transparentPixels++;
+        }
+    }
+
+    const totalPixels = pixels.length / step;
+    const percentage = transparentPixels / totalPixels;
+
+    if (percentage > .45) {
+
+        scratchFinished = true;
+
+        scratchContext.clearRect(
+            0,
+            0,
+            rect.width,
+            rect.height
+        );
+
+        document.getElementById("scratchHint").textContent =
+            "Kartu berhasil dibuka! Semoga harimu seru!";
+
+        createConfetti(45);
+    }
+}
+
+function resetScratch() {
+    setupScratch();
+}
+
+scratchCanvas.addEventListener("pointerdown", scratchStart);
+scratchCanvas.addEventListener("pointermove", scratchMove);
+scratchCanvas.addEventListener("pointerup", scratchEnd);
+scratchCanvas.addEventListener("pointercancel", scratchEnd);
+
+setupScratch();
+
+
+/* =========================
+   FITUR RODA KEBERUNTUNGAN
+========================= */
+
+const wheelMessages = [
+    "Semoga kebahagiaan selalu nemenin hari-hari lu!",
+    "Hari ini kamu dapet bonus keberuntungan!",
+    "Semoga semua urusanmu makin lancar!",
+    "Semoga sehat dan bahagia selalu!",
+    "Jangan lupa nikmatin setiap momen seru!",
+    "Semoga banyak hal baik datang tanpa diduga!",
+    "Semoga hari-harimu selalu penuh warna!",
+    "Pokoknya kamu keren, jangan lupa itu!"
+];
+
+let wheelRotation = 0;
+let wheelSpinning = false;
+
+function spinWheel() {
+
+    if (wheelSpinning) return;
+
+    const wheel = document.getElementById("luckyWheel");
+    const button = document.getElementById("spinButton");
+    const result = document.getElementById("wheelResult");
+
+    wheelSpinning = true;
+
+    button.disabled = true;
+    button.style.opacity = ".5";
+
+    result.textContent = "Rodanya lagi muter...";
+
+    // Pilih satu hasil secara acak.
+    const resultIndex = Math.floor(
+        Math.random() * wheelMessages.length
+    );
+
+    const segmentAngle = 360 / wheelMessages.length;
+
+    // Posisi tengah segmen yang dipilih.
+    const targetAngle =
+        360 - (resultIndex * segmentAngle + segmentAngle / 2);
+
+    // Tambahkan beberapa putaran penuh.
+    const extraSpins = 360 * 6;
+
+    wheelRotation += extraSpins + targetAngle;
+
+    wheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+    setTimeout(() => {
+
+        result.textContent = wheelMessages[resultIndex];
+
+        wheelSpinning = false;
+
+        button.disabled = false;
+        button.style.opacity = "1";
+
+        createConfetti(45);
+
+    }, 5200);
+}
+</script>
+
+</body>
+</html>
